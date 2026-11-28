@@ -131,7 +131,7 @@
             Controls.Add(btnUsePotion);
             Controls.Add(btnRestart);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Битва героя";
             ResumeLayout(false);
             PerformLayout();
         }
