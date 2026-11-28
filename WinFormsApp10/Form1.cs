@@ -1,13 +1,12 @@
-namespace WinFormsApp10
+﻿namespace WinFormsApp10
 {
     public partial class Form1 : Form
     {
-        private Hero _hero;
+        private Hero _hero = new Hero();
 
         public Form1()
         {
             InitializeComponent();
-            _hero = new Hero();
             UpdateLabels();
         }
 
@@ -18,7 +17,6 @@ namespace WinFormsApp10
             lblEnemyHealth.Text = $"Здоров'я ворога: {_hero.EnemyHealth}";
 
             bool gameOver = _hero.Health <= 0;
-
             btnAttack.Enabled = !gameOver;
             btnDefend.Enabled = !gameOver;
             btnRest.Enabled = !gameOver;
@@ -28,75 +26,52 @@ namespace WinFormsApp10
             {
                 lblState.Text = "Стан: Загинув";
                 lblState.ForeColor = Color.Red;
+                return;
             }
-            else if (_hero.State is VictoryState)
+
+            lblState.ForeColor = _hero.State switch
             {
-                lblState.ForeColor = Color.Gold;
-            }
-            else if (_hero.State is WeakState)
-            {
-                lblState.ForeColor = Color.OrangeRed;
-            }
-            else if (_hero.State is WoundedState)
-            {
-                lblState.ForeColor = Color.Orange;
-            }
-            else
-            {
-                lblState.ForeColor = Color.Green;
-            }
+                VictoryState => Color.Gold,
+                WeakState => Color.OrangeRed,
+                WoundedState => Color.Orange,
+                _ => Color.Green,
+            };
         }
 
-        private void btnAttack_Click(object sender, EventArgs e)
+        /// <summary>Виконує дію героя, оновлює екран і повідомляє про кінець бою.</summary>
+        private void Perform(Action<Hero> action)
         {
-            _hero.Attack();
+            bool enemyWasAlive = _hero.EnemyHealth > 0;
+            action(_hero);
             UpdateLabels();
             richTextBox1.Text = _hero.LastMessage;
-            CheckGameOver();
+
+            if (_hero.Health <= 0)
+            {
+                MessageBox.Show(this, "Герой загинув у бою! Гра закінчена.", "Кінець гри",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else if (enemyWasAlive && _hero.EnemyHealth <= 0)
+            {
+                // Лише в момент перемоги, а не після кожної наступної дії.
+                MessageBox.Show(this, "Ворог переможений! Герой здобув перемогу!", "Перемога!",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
         }
 
-        private void btnDefend_Click(object sender, EventArgs e)
-        {
-            _hero.Defend();
-            UpdateLabels();
-            richTextBox1.Text = _hero.LastMessage; CheckGameOver();
-        }
+        private void btnAttack_Click(object sender, EventArgs e) => Perform(h => h.Attack());
 
-        private void btnRest_Click(object sender, EventArgs e)
-        {
-            _hero.Rest();
-            UpdateLabels();
-            richTextBox1.Text = _hero.LastMessage;
-        }
+        private void btnDefend_Click(object sender, EventArgs e) => Perform(h => h.Defend());
 
-        private void btnUsePotion_Click(object sender, EventArgs e)
-        {
-            _hero.UsePotion();
-            UpdateLabels();
-            richTextBox1.Text = _hero.LastMessage;
-        }
+        private void btnRest_Click(object sender, EventArgs e) => Perform(h => h.Rest());
+
+        private void btnUsePotion_Click(object sender, EventArgs e) => Perform(h => h.UsePotion());
 
         private void btnRestart_Click(object sender, EventArgs e)
         {
             _hero = new Hero();
+            richTextBox1.Clear(); // раніше лишалось повідомлення з минулого бою
             UpdateLabels();
-        }
-
-        private void CheckGameOver()
-        {
-            if (_hero.Health <= 0)
-            {
-                MessageBox.Show("Герой загинув у бою! Гра закінчена.", "Кінець гри", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-            else if (_hero.EnemyHealth <= 0)
-            {
-                MessageBox.Show("Ворог переможений! Герой здобув перемогу!", "Перемога!", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-            }
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

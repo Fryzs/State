@@ -1,4 +1,4 @@
-namespace WinFormsApp10
+﻿namespace WinFormsApp10
 {
     partial class Form1
     {
@@ -132,7 +132,6 @@ namespace WinFormsApp10
             Controls.Add(btnRestart);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }

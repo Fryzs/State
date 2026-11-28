@@ -1,4 +1,4 @@
-namespace WinFormsApp10
+﻿namespace WinFormsApp10
 {
     public class VictoryState : IHeroState
     {
@@ -16,8 +16,9 @@ namespace WinFormsApp10
 
         public void Rest(Hero hero)
         {
+            // Ворога вже немає, тож ніхто не б'є героя під час відпочинку
+            // (раніше тут теж віднімалось 10 здоров'я).
             hero.SetHealth(hero.Health + 20);
-            hero.SetHealth(hero.Health - 10);
             hero.SetMessage("Герой-переможець відпочиває після бою. Відновлює 20 одиниць здоров'я.");
         }
 

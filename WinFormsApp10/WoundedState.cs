@@ -1,4 +1,4 @@
-namespace WinFormsApp10
+﻿namespace WinFormsApp10
 {
     public class WoundedState : IHeroState
     {
@@ -21,14 +21,14 @@ namespace WinFormsApp10
         {
             hero.SetHealth(hero.Health + 15);
             hero.SetHealth(hero.Health - 10);
-            hero.SetMessage("Поранений герой відпочиває і перев'язує рани. Відновлює 15 одиниць здоров'я.");
+            hero.SetMessage("Поранений герой відпочиває і перев'язує рани. Відновлює 15 одиниць здоров'я, але ворог б'є на 10.");
         }
 
         public void UsePotion(Hero hero)
         {
             hero.SetHealth(hero.Health + 35);
             hero.SetHealth(hero.Health - 10);
-            hero.SetMessage("Поранений герой випиває зілля! Рани затягуються. Відновлює 35 одиниць здоров'я.");
+            hero.SetMessage("Поранений герой випиває зілля! Рани затягуються. Відновлює 35 одиниць здоров'я, але ворог б'є на 10.");
         }
     }
 }
